@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlindMaze</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== LAYAR UTAMA ===== -->
+  <div id="game-container">
+
+    <!-- Layar Awal (Welcome) -->
+    <div id="welcome">
+      <h1>BlindMaze</h1>
+      <input id="nameInput" type="text" placeholder="Masukkan nama kamu" maxlength="20">
+      <button id="playBtn" disabled>Main!</button>
+      <button id="instrBtn">Cara Main</button>
+      <button id="leadBtn">Leaderboard</button>
+    </div>
+
+    <div id="game" style="display:none">
+
+      <div id="game-header">
+        <span id="barName"></span>
+        <span>Stage: <span id="barStage">1</span></span>
+        <span>Waktu: <span id="barTime">10</span>s</span>
+        <span>Nyawa: <span id="barLives">$$$$$</span></span>
+        <span id="barPhase">Hafal</span>
+      </div>
+
+
+      <div id="maze-container">
+        <div id="grid"></div>   
+        <div id="pawn"></div>   
+      </div>
+
+      <button id="hintBtn">Hint (1x per stage)</button>
+    </div>
+
+  </div>
+
+
+  <div id="modalInstr" class="modal" style="display:none">
+    <div class="modal-content">
+      <span class="closeBtn" data-close="modalInstr">&times;</span>
+      <h2>Cara Main</h2>
+      <p><strong>Fase Hafal (10 detik):</strong> Lihat dan hafal letak dinding. Kamu tidak bisa bergerak.</p>
+      <p><strong>Fase Gerak (20 detik):</strong> Dinding hilang. Gunakan tombol panah untuk mencapai finish.</p>
+      <p>Kamu punya <strong>5 nyawa</strong>. Nabrak dinding atau waktu habis = 1 nyawa berkurang.</p>
+      <p>Tombol <strong>Hint</strong> menampilkan dinding selama 1 detik (1x per stage).</p>
+    </div>
+  </div>
+
+  <div id="modalLead" class="modal" style="display:none">
+    <div class="modal-content">
+      <span class="closeBtn" data-close="modalLead">&times;</span>
+      <h2>Leaderboard</h2>
+      <table id="leaderboard-table">
+        <thead>
+          <tr><th>Rank</th><th>Nama</th><th>Stage</th></tr>
+        </thead>
+        <tbody id="leadBody"></tbody>
+      </table>
+      <p id="leadEmpty">Belum ada skor.</p>
+    </div>
+  </div>
+
+
+  <div id="modalOver" class="modal" style="display:none">
+    <div class="modal-content">
+      <h2>Game Over</h2>
+      <p>Pemain: <span id="overName"></span></p>
+      <p>Stage Dicapai: <span id="overStage"></span></p>
+      <button id="saveBtn">Simpan Skor</button>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
